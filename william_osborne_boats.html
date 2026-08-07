@@ -345,6 +345,25 @@
             margin-bottom: 2rem;
         }
 
+        .page-header-image {
+            display: block;
+            float: right;
+            width: min(32%, 300px);
+            height: auto;
+            margin: 0 0 1.5rem 2rem;
+            object-fit: contain;
+            border-radius: 8px;
+            border: 1px solid rgba(18, 51, 75, 0.12);
+            background: #071017;
+            box-shadow: 0 12px 28px rgba(18, 51, 75, 0.16);
+        }
+
+        #history::after {
+            content: "";
+            display: table;
+            clear: both;
+        }
+
         .page-header p {
             color: var(--navy-mid);
             font-size: 1.2rem;
@@ -857,6 +876,12 @@
                 padding: 1.35rem;
             }
 
+            .page-header-image {
+                float: none;
+                width: min(100%, 300px);
+                margin: 0 auto 1.5rem;
+            }
+
             .jumbotron h1,
             .display-4 {
                 font-size: 2.6rem;
@@ -988,6 +1013,7 @@
 
   <main class="content">
     <section id="history">
+      <img src="images/_optimized/full/highlights/1.png.webp" alt="Historic William Osborne-built Royal Navy patrol vessels alongside Gerfalcon" class="page-header-image" loading="eager" data-toggle="modal" data-target="#imageModal" data-img-src="images/_optimized/full/highlights/1.png.webp">
       <h2>Company Origins and Development</h2>
       <p>William Osborne Ltd, established in Littlehampton on the south coast of England, became one of the most respected names in British boatbuilding throughout the 20th century. Renowned for their craftsmanship, attention to detail, and elegant design, Osborne boats served a range of purposes—from luxurious private cruising to vital military service. Their vessels were often characterised by classic lines, durable timber construction, and thoughtful layouts tailored to the needs of discerning clients.</p>
 

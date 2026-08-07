@@ -195,8 +195,23 @@
         }
 
         #instagram-feed > .container {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 1.5rem;
             width: 100%;
             max-width: 100%;
+            padding-right: 0;
+            padding-left: 0;
+        }
+
+        #instagram-feed > .container > .row {
+            display: contents;
+        }
+
+        #instagram-feed > .container > .row > [class*="col-"] {
+            width: auto;
+            max-width: none;
+            margin-bottom: 0 !important;
             padding-right: 0;
             padding-left: 0;
         }
@@ -210,6 +225,18 @@
             width: 100%;
             height: auto;
             object-fit: cover;
+        }
+
+        @media (max-width: 991.98px) {
+            #instagram-feed > .container {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 575.98px) {
+            #instagram-feed > .container {
+                grid-template-columns: 1fr;
+            }
         }
 
         h1,
@@ -384,6 +411,29 @@
         .homepage-highlights .highlight-document {
             object-fit: contain;
             background: #eeece0;
+        }
+
+        .final-patrol-anniversary .anniversary-image {
+            width: 100%;
+            height: 340px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 1px solid rgba(18, 51, 75, 0.12);
+            box-shadow: 0 12px 28px rgba(18, 51, 75, 0.16);
+        }
+
+        .acknowledgements-section .acknowledgement-documents {
+            margin-top: 2.5rem;
+        }
+
+        .acknowledgements-section .acknowledgement-document {
+            width: 100%;
+            height: 420px;
+            object-fit: contain;
+            border-radius: 8px;
+            border: 1px solid rgba(18, 51, 75, 0.12);
+            background: #eeece0;
+            box-shadow: 0 12px 28px rgba(18, 51, 75, 0.16);
         }
 
         .acknowledgements-section .restoration-honour {
@@ -1472,18 +1522,31 @@
     </section>
 
 
+    <section class="py-5 final-patrol-anniversary" id="final-patrol-anniversary">
+        <div class="container container-white-alpha">
+            <h4 class="mb-4"><strong>85 Years Since Gerfalcon's Final Wartime Patrol</strong></h4>
+            <p>On 8 August 2026, Gerfalcon marked 85 years since her final day in Royal Navy service. Requisitioned by the Admiralty immediately after Dunkirk, she served for one year and two months with the Royal Navy Patrol Service before completing her last patrol at Ramsgate on 8 August 1941.</p>
+            <p>To commemorate the anniversary, Gerfalcon returned to the water during the Great Wakering Yacht Club Regatta. Crew members wore period Royal Navy and civilian clothing, creating a piece of living history and offering a glimpse of how she may have appeared on her final wartime patrol.</p>
+            <p>Gerfalcon is preserved in her Royal Navy Patrol Service colours to represent the important service that followed Dunkirk. The fishermen, yachtsmen, merchant seamen and reservists known as Churchill's Pirates carried out coastal patrols, convoy escort, harbour defence and mine warfare - vital work that rarely made headlines.</p>
+            <p>The patrol also honoured Gerfalcon's first owner, Commander Valentine Searles-Wood RN, and his son, Sub-Lieutenant John Valentine Searles-Wood RNVR, who was killed in action in 1940 aged twenty. For one day, 85 years on, Gerfalcon was back on patrol - remembering her crew, the Searles-Wood family and all who served in the Royal Navy Patrol Service.</p>
+            <div class="gallery row mt-4">
+                <div class="col-md-6 mb-4">
+                    <img src="images/final-patrol-anniversary/gerfalcon-final-patrol.webp" alt="Gerfalcon under way with crew in period Royal Navy clothing for the 85th anniversary of her final wartime patrol" class="img-fluid anniversary-image" loading="lazy" data-toggle="modal" data-target="#imageModal" data-img-src="images/final-patrol-anniversary/gerfalcon-final-patrol.webp">
+                </div>
+                <div class="col-md-6 mb-4">
+                    <img src="images/final-patrol-anniversary/gerfalcon-wartime-crew.webp" alt="Crew member in period Royal Navy uniform aboard Gerfalcon during the final patrol commemoration" class="img-fluid anniversary-image" loading="lazy" data-toggle="modal" data-target="#imageModal" data-img-src="images/final-patrol-anniversary/gerfalcon-wartime-crew.webp">
+                </div>
+            </div>
+        </div>
+    </section>
+
+
     <!-- Highlights Gallery Section -->
     <section class="py-5 homepage-highlights" id="highlights-gallery">
         <div class="container container-white-alpha">
-            <h4 class="mb-4"><strong>Highlights</strong></h4>
+            <h4 class="mb-4"><strong>Highlights 2026</strong></h4>
             <p>Moments from Gerfalcon's restoration, return and Operation Dynamo anniversary journey.</p>
             <div class="gallery row">
-            <div class="col-lg-4 col-md-6 mb-4">
-                <img src="images/queen-camilla-acknowledgement.png" alt="Acknowledgement from Queen Camilla" class="img-fluid highlight-media highlight-document" loading="lazy" data-toggle="modal" data-target="#imageModal" data-img-src="images/queen-camilla-acknowledgement.png">
-            </div>
-            <div class="col-lg-4 col-md-6 mb-4">
-                <img src="images/_optimized/display/highlights/1.png.webp" alt="Gerfalcon highlight 1" class="img-fluid highlight-media" loading="lazy" data-toggle="modal" data-target="#imageModal" data-img-src="images/_optimized/full/highlights/1.png.webp">
-            </div>
             <div class="col-lg-4 col-md-6 mb-4">
                 <img src="images/_optimized/display/highlights/5c568411-6a97-45da-b379-1fa4d7e8d742.jpg.webp" alt="Gerfalcon highlight 2" class="img-fluid highlight-media" loading="lazy" data-toggle="modal" data-target="#imageModal" data-img-src="images/_optimized/full/highlights/5c568411-6a97-45da-b379-1fa4d7e8d742.jpg.webp">
             </div>
@@ -1689,6 +1752,50 @@
         </div>
     </section>
 
+    <section class="py-5 homepage-highlights" id="highlights-2027">
+        <div class="container container-white-alpha">
+            <h4 class="mb-4"><strong>Highlights 2027</strong></h4>
+            <div class="gallery row" aria-label="Highlights 2027">
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <img src="images/highlights-2027/gerfalcon-2027-01.webp" alt="Gerfalcon underway on the water in 2027" class="img-fluid highlight-media" loading="lazy" data-toggle="modal" data-target="#imageModal" data-img-src="images/highlights-2027/gerfalcon-2027-01.webp">
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <img src="images/highlights-2027/gerfalcon-2027-02.webp" alt="Gerfalcon approaching across open water" class="img-fluid highlight-media" loading="lazy" data-toggle="modal" data-target="#imageModal" data-img-src="images/highlights-2027/gerfalcon-2027-02.webp">
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <img src="images/highlights-2027/gerfalcon-2027-03.webp" alt="Gerfalcon seen beneath a Red Ensign" class="img-fluid highlight-media" loading="lazy" data-toggle="modal" data-target="#imageModal" data-img-src="images/highlights-2027/gerfalcon-2027-03.webp">
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <img src="images/highlights-2027/gerfalcon-2027-04.webp" alt="Close view of Gerfalcon's bow and number two marking" class="img-fluid highlight-media" loading="lazy" data-toggle="modal" data-target="#imageModal" data-img-src="images/highlights-2027/gerfalcon-2027-04.webp">
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <img src="images/highlights-2027/gerfalcon-2027-05.webp" alt="Gerfalcon cutting through the water bow first" class="img-fluid highlight-media" loading="lazy" data-toggle="modal" data-target="#imageModal" data-img-src="images/highlights-2027/gerfalcon-2027-05.webp">
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <img src="images/highlights-2027/gerfalcon-2027-06.webp" alt="Starboard profile of Gerfalcon beneath a cloud-filled sky" class="img-fluid highlight-media" loading="lazy" data-toggle="modal" data-target="#imageModal" data-img-src="images/highlights-2027/gerfalcon-2027-06.webp">
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <img src="images/highlights-2027/gerfalcon-2027-08.webp" alt="Gerfalcon cruising across blue water" class="img-fluid highlight-media" loading="lazy" data-toggle="modal" data-target="#imageModal" data-img-src="images/highlights-2027/gerfalcon-2027-08.webp">
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <img src="images/highlights-2027/gerfalcon-2027-09.webp" alt="Head-on view of Gerfalcon on the water" class="img-fluid highlight-media" loading="lazy" data-toggle="modal" data-target="#imageModal" data-img-src="images/highlights-2027/gerfalcon-2027-09.webp">
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <img src="images/highlights-2027/gerfalcon-2027-10.webp" alt="Gerfalcon's bow approaching in calm water" class="img-fluid highlight-media" loading="lazy" data-toggle="modal" data-target="#imageModal" data-img-src="images/highlights-2027/gerfalcon-2027-10.webp">
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <img src="images/highlights-2027/gerfalcon-2027-11.webp" alt="Gerfalcon approaching from a distance" class="img-fluid highlight-media" loading="lazy" data-toggle="modal" data-target="#imageModal" data-img-src="images/highlights-2027/gerfalcon-2027-11.webp">
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <img src="images/highlights-2027/gerfalcon-2027-13.webp" alt="Gerfalcon in profile leaving a wake" class="img-fluid highlight-media" loading="lazy" data-toggle="modal" data-target="#imageModal" data-img-src="images/highlights-2027/gerfalcon-2027-13.webp">
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <img src="images/highlights-2027/gerfalcon-2027-14.webp" alt="Gerfalcon and crew underway in 2027" class="img-fluid highlight-media" loading="lazy" data-toggle="modal" data-target="#imageModal" data-img-src="images/highlights-2027/gerfalcon-2027-14.webp">
+                </div>
+            </div>
+        </div>
+    </section>
+
     <section class="container container-white-alpha acknowledgements-section mt-5" id="acknowledgements">
         <h4 class="mb-4"><strong>Acknowledgements</strong></h4>
         <img src="images/acknowledgements-plaque.png" class="img-fluid acknowledgements-image" alt="Gerfalcon restoration acknowledgements plaque on deck" loading="lazy" data-toggle="modal" data-target="#imageModal" data-img-src="images/acknowledgements-plaque.png">
@@ -1712,6 +1819,18 @@
         <p>with special support from Clare Middleton and Douglas Fletcher, and the contributions of many, including:</p>
         <p>Andy Castle, Andy Smerdon, Barry Clements, Billy Austin, Clare Middleton, Claire O'Reilly, Danny Westbrook, Douglas Fletcher, Elliot Berry, Gary Fletcher, Janee Fletcher, James McAlpine, James Marlow, Kasia and Tymo Bernas, Lennie Webber, Lynn Castle, Marcus Dean, Matthew Green, Michael Middleton, Samuel Jarvis, Simon Papendick, Walter Jenner, Zak Gomes.</p>
         <p>We extend our deepest gratitude to Wakering Yacht Club for their patience and support throughout the restoration. Special thanks to Commodore Gary Grey and Andy Castle. Our sincere appreciation extends to all members of the Club for their invaluable assistance.</p>
+
+        <div class="gallery row acknowledgement-documents">
+            <div class="col-lg-4 col-md-6 mb-4">
+                <img src="images/acknowledgements/queen-camilla-letter.webp" alt="Letter from Queen Camilla acknowledging Gary Fletcher's restoration of Gerfalcon" class="img-fluid acknowledgement-document" loading="lazy" data-toggle="modal" data-target="#imageModal" data-img-src="images/acknowledgements/queen-camilla-letter.webp">
+            </div>
+            <div class="col-lg-4 col-md-6 mb-4">
+                <img src="images/acknowledgements/mayor-certificate.webp" alt="Certificate of Recognition from the Worshipful Mayor of Southend-on-Sea City Council" class="img-fluid acknowledgement-document" loading="lazy" data-toggle="modal" data-target="#imageModal" data-img-src="images/acknowledgements/mayor-certificate.webp">
+            </div>
+            <div class="col-lg-4 col-md-6 mb-4">
+                <img src="images/acknowledgements/rochford-certificate.webp" alt="Certificate of Recognition from Rochford District Council" class="img-fluid acknowledgement-document" loading="lazy" data-toggle="modal" data-target="#imageModal" data-img-src="images/acknowledgements/rochford-certificate.webp">
+            </div>
+        </div>
     </section>
 
 
