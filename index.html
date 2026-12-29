@@ -30,934 +30,8 @@
     <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.3/font/bootstrap-icons.css">
 
-    <style>
-        :root {
-            --ink: #071017;
-            --navy: #0b1e2f;
-            --navy-mid: #12334b;
-            --navy-soft: #214b63;
-            --cream: #f7f1e5;
-            --paper: #fffaf0;
-            --gold: #d99a21;
-            --gold-soft: #f3c35a;
-            --red: #a72e2a;
-            --muted: #60717f;
-            --line: rgba(217, 154, 33, 0.32);
-            --shadow: 0 24px 70px rgba(0, 0, 0, 0.32);
-        }
+    <link rel="stylesheet" href="site.css">
 
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            min-height: 100vh;
-            font-family: "Baskervville SC", Georgia, serif;
-            font-weight: 400;
-            font-style: normal;
-            color: var(--cream);
-            background:
-                linear-gradient(180deg, rgba(7, 16, 23, 0.88), rgba(7, 16, 23, 0.72) 42%, rgba(7, 16, 23, 0.95)),
-                url('images/_optimized/full/gerfalcon_at_sea.jpg.webp') center / cover fixed no-repeat;
-        }
-
-        body::before {
-            content: "";
-            position: fixed;
-            inset: 0;
-            pointer-events: none;
-            background-image:
-                linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
-            background-size: 42px 42px;
-            opacity: 0.35;
-            z-index: -1;
-        }
-
-        .navbar {
-            padding: 0.85rem 1.5rem;
-            border-bottom: 1px solid rgba(243, 195, 90, 0.24);
-            background: rgba(7, 16, 23, 0.88) !important;
-            backdrop-filter: blur(18px);
-            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.22);
-        }
-
-        .navbar-brand {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.65rem;
-            color: var(--gold-soft) !important;
-            font-size: 1.35rem;
-            letter-spacing: 0.05em;
-            border: 0;
-            border-bottom: 0;
-            outline: 0;
-            box-shadow: none;
-        }
-
-        .navbar-brand img {
-            width: auto;
-            height: 42px;
-            border-radius: 0;
-            object-fit: contain;
-            border: 0;
-            background: transparent;
-            box-shadow: none;
-            outline: 0;
-        }
-
-        .navbar-brand:hover,
-        .navbar-brand:focus {
-            outline: 0;
-            border: 0;
-            border-bottom: 0;
-            box-shadow: none;
-        }
-
-        .navbar-dark .navbar-nav .nav-link {
-            color: rgba(247, 241, 229, 0.78);
-            font-size: 0.95rem;
-            letter-spacing: 0.03em;
-            padding: 0.5rem 0.75rem;
-            border-radius: 999px;
-            transition: color 0.2s ease, background 0.2s ease;
-        }
-
-        .navbar-dark .navbar-nav .nav-link:hover,
-        .navbar-dark .navbar-nav .active > .nav-link {
-            color: var(--ink);
-            background: var(--gold-soft);
-            text-decoration: none;
-        }
-
-        .jumbotron {
-            position: relative;
-            display: flex;
-            align-items: end;
-            min-height: 72vh;
-            height: auto !important;
-            margin-bottom: 0;
-            padding: 8rem 0 5rem;
-            overflow: hidden;
-            background-position: center !important;
-        }
-
-        .jumbotron::before {
-            content: "";
-            position: absolute;
-            inset: 0;
-            background:
-                linear-gradient(90deg, rgba(7, 16, 23, 0.92), rgba(7, 16, 23, 0.54) 52%, rgba(7, 16, 23, 0.2)),
-                linear-gradient(0deg, rgba(7, 16, 23, 0.96), rgba(7, 16, 23, 0.05) 45%);
-        }
-
-        .jumbotron .container {
-            position: relative;
-            text-align: left !important;
-        }
-
-        .jumbotron h1 {
-            max-width: 920px;
-            margin: 0;
-            color: #fff;
-            font-size: clamp(2.4rem, 6vw, 5.7rem);
-            line-height: 0.95;
-            letter-spacing: 0;
-            text-shadow: 0 12px 30px rgba(0, 0, 0, 0.56);
-        }
-
-        .jumbotron h1::after {
-            content: "Restored, returned, remembered";
-            display: block;
-            width: fit-content;
-            margin-top: 1rem;
-            padding: 0.5rem 0.85rem;
-            color: var(--ink);
-            background: var(--gold-soft);
-            font-size: clamp(1rem, 1.8vw, 1.5rem);
-            line-height: 1;
-            letter-spacing: 0.06em;
-            text-transform: uppercase;
-            box-shadow: 0 14px 35px rgba(0, 0, 0, 0.26);
-        }
-
-        .container-white-alpha {
-            position: relative;
-            margin-top: 2.4rem;
-            padding: clamp(1.5rem, 4vw, 3.8rem);
-            border: 1px solid rgba(243, 195, 90, 0.22);
-            border-radius: 8px;
-            background:
-                linear-gradient(145deg, rgba(255, 250, 240, 0.96), rgba(239, 232, 215, 0.9));
-            color: #17212a;
-            box-shadow: var(--shadow);
-        }
-
-        .container-white-alpha::before {
-            content: "";
-            position: absolute;
-            inset: 0;
-            border-radius: inherit;
-            pointer-events: none;
-            border-top: 4px solid var(--gold);
-        }
-
-        section {
-            scroll-margin-top: 96px;
-        }
-
-        #latest-news,
-        #instagram-feed {
-            scroll-margin-top: 180px;
-        }
-
-        #instagram-feed {
-            max-width: 100%;
-            overflow-x: hidden;
-        }
-
-        #instagram-feed > .container {
-            display: grid;
-            grid-template-columns: repeat(4, minmax(0, 1fr));
-            gap: 1.5rem;
-            width: 100%;
-            max-width: 100%;
-            padding-right: 0;
-            padding-left: 0;
-        }
-
-        #instagram-feed > .container > .row {
-            display: contents;
-        }
-
-        #instagram-feed > .container > .row > [class*="col-"] {
-            width: auto;
-            max-width: none;
-            margin-bottom: 0 !important;
-            padding-right: 0;
-            padding-left: 0;
-        }
-
-        #instagram-feed .card {
-            min-width: 0;
-            overflow: hidden;
-        }
-
-        #instagram-feed img {
-            width: 100%;
-            height: auto;
-            object-fit: cover;
-        }
-
-        @media (max-width: 991.98px) {
-            #instagram-feed > .container {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-            }
-        }
-
-        @media (max-width: 575.98px) {
-            #instagram-feed > .container {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        h1,
-        h2,
-        h3,
-        h4,
-        h5 {
-            color: var(--navy);
-            letter-spacing: 0;
-        }
-
-        h2,
-        h3,
-        h4 {
-            margin-bottom: 1rem;
-            font-weight: 700;
-        }
-
-        h2 {
-            font-size: clamp(1.9rem, 3vw, 3rem);
-        }
-
-        h3 {
-            font-size: clamp(1.5rem, 2.5vw, 2rem);
-        }
-
-        h4 {
-            display: inline-block;
-            font-size: clamp(1.28rem, 2vw, 1.75rem);
-            line-height: 1.1;
-        }
-
-        h4::after {
-            content: "";
-            display: block;
-            width: 72px;
-            height: 3px;
-            margin-top: 0.55rem;
-            background: var(--gold);
-        }
-
-        h5 {
-            color: var(--navy-mid);
-            font-size: 1.2rem;
-            font-weight: 700;
-        }
-
-        p {
-            font-size: 1.05rem;
-            line-height: 1.72;
-        }
-
-        .source {
-            font-size: 0.85em;
-        }
-
-        ol,
-        ul {
-            padding-left: 1.25rem;
-        }
-
-        li {
-            font-size: 1.02rem;
-            line-height: 1.62;
-            margin-bottom: 0.45rem;
-        }
-
-        a {
-            color: #0b5d83;
-            text-decoration: none;
-            border-bottom: 1px solid rgba(11, 93, 131, 0.28);
-            transition: color 0.2s ease, border-color 0.2s ease;
-        }
-
-        a:hover {
-            color: var(--red);
-            border-color: rgba(167, 46, 42, 0.45);
-            text-decoration: none;
-        }
-
-        .btn,
-        .button {
-            border: 0;
-            border-radius: 999px;
-            font-family: Arial, Helvetica, sans-serif;
-            font-weight: 700;
-            letter-spacing: 0.02em;
-            text-transform: none;
-        }
-
-        .btn {
-            margin-bottom: 0.7rem;
-            padding: 0.74rem 1.1rem;
-            box-shadow: 0 12px 26px rgba(7, 24, 39, 0.14);
-        }
-
-        .btn-info,
-        .btn-primary {
-            background: var(--navy-mid);
-        }
-
-        .btn-danger {
-            background: var(--red);
-        }
-
-        .btn:hover {
-            transform: translateY(-1px);
-        }
-
-        .card {
-            border: 1px solid rgba(18, 51, 75, 0.1);
-            border-radius: 8px;
-            background: rgba(255, 255, 255, 0.72);
-            box-shadow: 0 18px 45px rgba(18, 51, 75, 0.12) !important;
-        }
-
-        .logo {
-            width: 150px;
-        }
-
-        img {
-            max-width: 100%;
-        }
-
-        .img-fluid,
-        .img-thumbnail,
-        .gallery img {
-            border-radius: 8px;
-            object-fit: cover;
-        }
-
-        .img-thumbnail {
-            padding: 0;
-            border: 1px solid rgba(18, 51, 75, 0.12);
-            background: transparent;
-            box-shadow: 0 15px 32px rgba(18, 51, 75, 0.16);
-        }
-
-        [data-toggle="modal"] {
-            cursor: zoom-in;
-            transition: transform 0.22s ease, box-shadow 0.22s ease, filter 0.22s ease;
-        }
-
-        [data-toggle="modal"]:hover {
-            transform: translateY(-3px);
-            filter: saturate(1.07) contrast(1.03);
-            box-shadow: 0 20px 42px rgba(7, 24, 39, 0.24);
-        }
-
-        .gallery img {
-            width: 100%;
-            max-width: none;
-            min-height: 180px;
-            border: 1px solid rgba(18, 51, 75, 0.12);
-            box-shadow: 0 12px 28px rgba(18, 51, 75, 0.16);
-        }
-
-        .homepage-highlights .highlight-media {
-            width: 100%;
-            height: 240px;
-            object-fit: cover;
-            border-radius: 8px;
-            border: 1px solid rgba(18, 51, 75, 0.12);
-            background: #071017;
-            box-shadow: 0 12px 28px rgba(18, 51, 75, 0.16);
-        }
-
-        .homepage-highlights video.highlight-media {
-            cursor: default;
-        }
-
-        .homepage-highlights .highlight-document {
-            object-fit: contain;
-            background: #eeece0;
-        }
-
-        .final-patrol-anniversary .anniversary-image {
-            width: 100%;
-            height: 340px;
-            object-fit: cover;
-            border-radius: 8px;
-            border: 1px solid rgba(18, 51, 75, 0.12);
-            box-shadow: 0 12px 28px rgba(18, 51, 75, 0.16);
-        }
-
-        .acknowledgements-section .acknowledgement-documents {
-            margin-top: 2.5rem;
-        }
-
-        .acknowledgements-section .acknowledgement-document {
-            width: 100%;
-            height: 420px;
-            object-fit: contain;
-            border-radius: 8px;
-            border: 1px solid rgba(18, 51, 75, 0.12);
-            background: #eeece0;
-            box-shadow: 0 12px 28px rgba(18, 51, 75, 0.16);
-        }
-
-        .acknowledgements-section .restoration-honour {
-            margin: 2rem 0 1.5rem;
-            padding: 1.2rem;
-            border: 1px solid rgba(217, 154, 33, 0.38);
-            border-radius: 8px;
-            background: rgba(217, 154, 33, 0.08);
-            text-align: center;
-        }
-
-        .acknowledgements-section .restoration-honour h5 {
-            margin: 0;
-            color: var(--navy);
-            font-size: clamp(1.25rem, 2.2vw, 1.75rem);
-            text-transform: uppercase;
-        }
-
-        .acknowledgements-section .name-list {
-            font-weight: 700;
-        }
-
-        .acknowledgements-section .ack-subhead {
-            display: block;
-            margin-top: 1.75rem;
-            color: var(--navy-mid);
-            font-size: 1.18rem;
-            text-transform: uppercase;
-        }
-
-        .acknowledgements-section .acknowledgements-image {
-            display: block;
-            width: min(100%, 980px);
-            margin: 0 auto 2rem;
-            border: 1px solid rgba(18, 51, 75, 0.12);
-            border-radius: 8px;
-            box-shadow: 0 18px 46px rgba(7, 24, 39, 0.24);
-            cursor: zoom-in;
-        }
-
-        .gallery .col-12,
-        .gallery .col-md-3,
-        .gallery .col-md-6,
-        section .row > [class*="col-md-3"] {
-            margin-bottom: 1.25rem;
-        }
-
-        .profile-img {
-            width: 150px;
-            height: 150px;
-            border-radius: 50%;
-            margin-right: 10px;
-            object-fit: cover;
-            border: 4px solid var(--paper);
-            box-shadow: 0 12px 28px rgba(18, 51, 75, 0.22);
-        }
-
-        .video-container,
-        .embed-responsive {
-            overflow: hidden;
-            border-radius: 8px;
-            background: #000;
-            box-shadow: 0 20px 46px rgba(7, 24, 39, 0.24);
-        }
-
-        .video-container {
-            position: relative;
-            padding-bottom: 56.25%;
-            height: 0;
-            max-width: 100%;
-        }
-
-        .video-container iframe,
-        .video-container object,
-        .video-container embed {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-        }
-
-        #gerfalcon-vessel-gallery img {
-            width: 100%;
-            height: 100%;
-            min-height: 290px;
-            box-shadow: 0 18px 38px rgba(18, 51, 75, 0.18);
-        }
-
-        #gerfalcon-85th .container-white-alpha {
-            background:
-                linear-gradient(135deg, rgba(11, 30, 47, 0.96), rgba(18, 51, 75, 0.94)),
-                url('images/_optimized/full/journey/85th_journey_2.jpg.webp') center / cover;
-            color: var(--cream);
-        }
-
-        #gerfalcon-85th h4,
-        #gerfalcon-85th p {
-            color: var(--cream);
-        }
-
-        #gerfalcon-85th h4::after {
-            margin-left: auto;
-            margin-right: auto;
-            background: var(--gold-soft);
-        }
-
-        #canvasZone1,
-        #canvasZone2 {
-            overflow: hidden;
-            border-radius: 8px;
-            border: 1px solid rgba(243, 195, 90, 0.2);
-            background: radial-gradient(circle at 50% 0%, #29465b, #071017 70%);
-            box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.04), 0 20px 48px rgba(7, 24, 39, 0.2);
-        }
-
-        canvas {
-            display: block;
-        }
-
-        .modal-dialog.modal-lg {
-            max-width: min(96vw, 1400px);
-        }
-
-        .modal-body {
-            text-align: center;
-        }
-
-        .modal-body img {
-            max-height: 82vh;
-            width: auto;
-            max-width: 100%;
-            object-fit: contain;
-        }
-
-        .modal-content {
-            border: 1px solid rgba(243, 195, 90, 0.32);
-            border-radius: 8px;
-            background: var(--ink);
-            color: var(--cream);
-            box-shadow: 0 28px 80px rgba(0, 0, 0, 0.5);
-        }
-
-        .modal-header {
-            border-bottom-color: rgba(243, 195, 90, 0.22);
-        }
-
-        .modal-title {
-            color: var(--gold-soft);
-        }
-
-        .modal .close {
-            color: var(--cream);
-            text-shadow: none;
-            opacity: 0.9;
-        }
-
-        .modal-body img {
-            width: 100%;
-            border-radius: 6px;
-        }
-
-        .footer {
-            margin-top: 3rem;
-            border-top: 1px solid rgba(243, 195, 90, 0.24);
-            background: rgba(7, 16, 23, 0.96) !important;
-        }
-
-        .footer .container-white-alpha {
-            margin-top: 0;
-            color: var(--cream);
-            background: transparent;
-            border: 0;
-            box-shadow: none;
-        }
-
-        .footer .container-white-alpha::before {
-            display: none;
-        }
-
-        .footer h4,
-        .footer p {
-            color: var(--cream);
-        }
-
-        .footer h4::after {
-            margin-left: auto;
-            margin-right: auto;
-        }
-
-        .footer a {
-            color: var(--gold-soft);
-            border-color: rgba(243, 195, 90, 0.35);
-        }
-
-        .button-group {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 1rem;
-            margin-top: 1.5rem;
-            justify-content: center;
-        }
-
-        .button {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.65rem;
-            padding: 0.78rem 1.2rem;
-            background: var(--navy-mid);
-            color: var(--gold-soft);
-            box-shadow: 0 12px 25px rgba(7, 24, 39, 0.22);
-            transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
-        }
-
-        .button:hover {
-            transform: translateY(-2px);
-            color: var(--ink);
-            background: var(--gold-soft);
-            box-shadow: 0 16px 32px rgba(7, 24, 39, 0.26);
-        }
-
-        .button svg {
-            width: 1.25rem;
-            height: 1.25rem;
-            fill: currentColor;
-            flex: 0 0 auto;
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            html {
-                scroll-behavior: auto;
-            }
-        }
-
-
-        .floating-social {
-            position: fixed;
-            right: 1rem;
-            bottom: 1rem;
-            z-index: 1060;
-            width: min(320px, calc(100vw - 2rem));
-            padding: 1rem;
-            border: 1px solid rgba(243, 195, 90, 0.28);
-            border-radius: 8px;
-            background: rgba(7, 16, 23, 0.94);
-            color: var(--cream);
-            box-shadow: 0 18px 45px rgba(0, 0, 0, 0.34);
-            backdrop-filter: blur(14px);
-        }
-
-        .floating-social h5 {
-            margin: 0 2rem 0.35rem 0;
-            color: var(--gold-soft);
-            font-size: 1.05rem;
-        }
-
-        .floating-social p {
-            margin-bottom: 0.75rem;
-            color: rgba(247, 241, 229, 0.86);
-            font-size: 0.95rem;
-            line-height: 1.4;
-        }
-
-        .floating-social-links {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-        }
-
-        .floating-social a {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.4rem;
-            padding: 0.48rem 0.65rem;
-            border: 1px solid rgba(243, 195, 90, 0.26);
-            border-radius: 999px;
-            color: var(--gold-soft);
-            background: rgba(255, 255, 255, 0.04);
-            font-family: Arial, Helvetica, sans-serif;
-            font-size: 0.82rem;
-            font-weight: 700;
-            line-height: 1;
-        }
-
-        .floating-social a:hover {
-            color: var(--ink);
-            background: var(--gold-soft);
-            border-color: var(--gold-soft);
-        }
-
-        .floating-social-close {
-            position: absolute;
-            top: 0.45rem;
-            right: 0.55rem;
-            width: 1.75rem;
-            height: 1.75rem;
-            border: 0;
-            border-radius: 50%;
-            color: var(--cream);
-            background: transparent;
-            font-size: 1.25rem;
-            line-height: 1;
-            cursor: pointer;
-        }
-
-        .floating-social-close:hover {
-            color: var(--gold-soft);
-        }
-
-        .cookie-notice {
-            position: fixed;
-            left: 1rem;
-            bottom: 1rem;
-            z-index: 1060;
-            width: min(390px, calc(100vw - 2rem));
-            padding: 1rem;
-            border: 1px solid rgba(243, 195, 90, 0.28);
-            border-radius: 8px;
-            background: rgba(7, 16, 23, 0.94);
-            color: var(--cream);
-            box-shadow: 0 18px 45px rgba(0, 0, 0, 0.34);
-            backdrop-filter: blur(14px);
-        }
-
-        .cookie-notice p {
-            margin: 0 0 0.8rem;
-            color: rgba(247, 241, 229, 0.9);
-            font-size: 0.92rem;
-            line-height: 1.45;
-        }
-
-        .cookie-actions {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-        }
-
-        .cookie-actions button {
-            border: 0;
-            border-radius: 999px;
-            padding: 0.48rem 0.85rem;
-            color: var(--ink);
-            background: var(--gold-soft);
-            font-family: Arial, Helvetica, sans-serif;
-            font-size: 0.82rem;
-            font-weight: 700;
-            cursor: pointer;
-        }
-
-        .cookie-actions button[data-cookie-choice="declined"] {
-            color: var(--cream);
-            background: rgba(255, 255, 255, 0.12);
-        }
-
-        .cookie-actions button:hover {
-            transform: translateY(-1px);
-        }
-
-        @media (max-width: 767.98px) {
-            .floating-social,
-            .cookie-notice {
-                right: 0.75rem;
-                left: 0.75rem;
-                width: auto;
-            }
-
-            .floating-social {
-                bottom: 0.75rem;
-            }
-
-            .floating-social {
-                display: none;
-            }
-
-            .cookie-notice {
-                bottom: 0.75rem;
-                max-height: 34vh;
-                overflow: auto;
-                padding: 0.85rem;
-            }
-
-            .cookie-notice p {
-                font-size: 0.82rem;
-            }
-        }
-
-        @media (max-width: 991.98px) {
-            .navbar {
-                padding: 0.75rem 1rem;
-            }
-
-            .navbar-collapse {
-                padding-top: 1rem;
-            }
-
-            .navbar .dropdown-menu {
-                position: static;
-                float: none;
-                width: 100%;
-                min-width: 0;
-                max-width: 100%;
-                margin-top: 0.35rem;
-                white-space: normal;
-            }
-
-            .navbar .dropdown-item {
-                white-space: normal;
-                overflow-wrap: anywhere;
-            }
-
-            .jumbotron {
-                min-height: 64vh;
-                padding: 7rem 0 4rem;
-            }
-        }
-
-        @media (max-width: 767.98px) {
-            body {
-                background-attachment: scroll;
-            }
-
-            .container-white-alpha {
-                width: calc(100% - 1.5rem);
-                padding: 1.35rem;
-            }
-
-            #latest-news {
-                scroll-margin-top: 96px;
-            }
-
-            #latest-news h1 {
-                font-size: 1.85rem;
-                line-height: 1.15;
-            }
-
-            #instagram-feed > .container {
-                margin-top: 1rem !important;
-            }
-
-            .jumbotron h1 {
-                font-size: 2.6rem;
-            }
-
-            p,
-            li {
-                font-size: 1rem;
-            }
-
-            #gerfalcon-vessel-gallery img,
-            .gallery img {
-                min-height: 220px;
-            }
-
-            .row > .col-auto {
-                width: 100%;
-                margin-bottom: 1rem;
-            }
-
-            .profile-img {
-                margin-right: 0;
-            }
-        }
-    
-
-        .gallery-dropdown .dropdown-menu {
-            border: 1px solid rgba(243, 195, 90, 0.28);
-            border-radius: 8px;
-            background: rgba(7, 16, 23, 0.96);
-            box-shadow: 0 18px 45px rgba(0, 0, 0, 0.34);
-            padding: 0.5rem;
-        }
-
-        .gallery-dropdown .dropdown-item {
-            color: rgba(247, 241, 229, 0.86);
-            border-radius: 6px;
-            font-size: 0.95rem;
-        }
-
-        .gallery-dropdown .dropdown-item:hover,
-        .gallery-dropdown .dropdown-item.active {
-            color: var(--ink, #071017);
-            background: var(--gold-soft, #f3c35a);
-        }
-    
-
-        .navbar .dropdown:hover > .dropdown-menu,
-        .navbar .dropdown:focus-within > .dropdown-menu {
-            display: block;
-            margin-top: 0;
-        }
-
-        .navbar .dropdown:hover > .dropdown-toggle,
-        .navbar .dropdown:focus-within > .dropdown-toggle {
-            color: var(--ink, #071017) !important;
-            background: var(--gold-soft, #f3c35a);
-            text-decoration: none;
-        }
-    </style>
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Baskervville+SC&display=swap" rel="stylesheet">
 
 
 
@@ -972,13 +46,12 @@
 </script>
 </head>
 
-<body>
+<body class="home">
 
     <!-- Top Menu -->
 <!-- Top Menu -->
-    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
-        <a class="navbar-brand" href="index.html">
-            <img src="images/_optimized/display/ADLS_Letterhead Flag Logo 2_edited.png.webp.webp" width="30" height="30" alt="Gerfalcon flag logo" style="width: auto; height: 42px; border-radius: 0; object-fit: contain; border: 0; background: transparent; box-shadow: none; outline: 0;">
+    <nav aria-label="Main" class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <a class="navbar-brand" aria-current="page" href="index.html">
             Gerfalcon
         </a>
         <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
@@ -986,8 +59,8 @@
         </button>
         <div class="collapse navbar-collapse" id="navbarNav">
             <ul class="navbar-nav ml-auto">
-                <li class="nav-item active">
-                    <a class="nav-link" href="index.html#">Home</a>
+                <li class="nav-item">
+                    <a class="nav-link" aria-current="page" href="index.html">Home</a>
                 </li>
                 <li class="nav-item dropdown gallery-dropdown history-dropdown">
                     <a class="nav-link dropdown-toggle" href="index.html#history" id="historyDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">History</a>
@@ -998,6 +71,7 @@
                         <a class="dropdown-item" href="upper-thames-patrol.html">Upper Thames Patrol</a>
                         <a class="dropdown-item" href="dunkirk-fables.html">Dunkirk Fables</a>
                         <a class="dropdown-item" href="timeline.html">Gerfalcon Timeline</a>
+                        <a class="dropdown-item" href="searles-wood_gerfalcon_history.html">Searles-Wood family</a>
                         <a class="dropdown-item" href="william_osborne_boats.html">William Osborne Boats</a>
                     </div>
                 </li>
@@ -1019,9 +93,7 @@
                 </li>
 
 
-                <li class="nav-item">
-                    <a class="nav-link" href="searles-wood_gerfalcon_history.html">Gerfalcon and the Searles-Wood's</a>
-                </li>
+                <li class="nav-item"><a class="nav-link" href="index.html#restoration">Restoration</a></li>
                 <li class="nav-item">
                     <a class="nav-link" href="index.html#contact">Contact</a>
                 </li>
@@ -1030,17 +102,25 @@
     </nav>
 
     <!-- Hero Section -->
-    <div class="jumbotron jumbotron-fluid"
-        style="background-image: url('images/_optimized/full/highlights/7B1B20D6-F6D0-4637-9D4F-3AC8E6FA011D.jpg.webp'); background-size: cover; height: 475px; color: white;">
-        <div class="container text-center">
-            <h1 class="display-4">Gerfalcon: A 96-Year-Old Hero of Dunkirk and Royal Navy Patrol Vessel</h1>
+    <div class="jumbotron jumbotron-fluid" style="background-image:url('images/social/home.jpg')">
+        <div class="container">
+            <div class="eyebrow">Dunkirk Little Ship &nbsp; / &nbsp; 1937</div>
+            <h1>Gerfalcon</h1>
+            <p class="lead">A hero of Dunkirk and Royal Navy patrol vessel</p>
+            <a class="action" href="#history">Explore her history ↓</a>
         </div>
     </div>
-
+    <div class="directory container" aria-label="Explore Gerfalcon">
+        <span class="eyebrow">Explore Gerfalcon</span>
+        <a href="timeline.html">Historical timeline ↗</a>
+        <a href="gallery-3d-scan.html">3D tour ↗</a>
+        <a href="gallery.html">Photo galleries ↗</a>
+    </div>
 
 <!-- 85th Anniversary Section -->
 <section class="py-5" id="gerfalcon-85th">
     <div class="container container-white-alpha mt-5 text-center">
+        <div class="eyebrow">Dunkirk &nbsp; / &nbsp; May 2025</div>
         <h4 class="mb-4"><strong>She made it to the 85th Anniversary of Operation Dynamo</strong></h4>
 
 <p>Thank you to every volunteer, supporter, friend and well-wisher who helped bring Gerfalcon home to Dunkirk once more.</p>
@@ -1157,7 +237,7 @@
                     Queen's Diamond Jubilee Pageant in 2012.</p>
 
                 <!-- Gallery -->
-                <div class="row" id="gerfalcon-vessel-gallery">
+                <div class="row vessel-photos">
                     <div class="col-md-6">
                         <img src="images/_optimized/display/Gerfalcon.jpg.webp" class="img-fluid" alt="Gerfalcon" data-toggle="modal" data-target="#imageModal" data-img-src="images/_optimized/full/Gerfalcon.jpg.webp">
                     </div>
@@ -1169,7 +249,7 @@
                 </div>
                 <p>&nbsp;</p>
 
-                <div class="row" id="gerfalcon-vessel-gallery">
+                <div class="row vessel-photos" id="gerfalcon-vessel-gallery">
                     <div class="col-md-6">
                         <img src="images/_optimized/display/broker/4-1-scaled.jpg.webp" class="img-fluid" alt="Gerfalcon Now" data-toggle="modal" data-target="#imageModal" data-img-src="images/_optimized/full/broker/4-1-scaled.jpg.webp">
                     </div>
@@ -1286,7 +366,7 @@
         </div>
     </section>
 
-    <section class="container container-white-alpha mt-5" id="now">
+    <section class="container container-white-alpha mt-5" id="restoration-video">
         <div class="container mt-5">
             <div class="video-container">
                 <iframe src="https://www.youtube.com/embed/PigcaLVhYiM" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
@@ -1312,7 +392,7 @@
 
 
 
-<section class="container container-white-alpha mt-5">
+<section id="restoration" class="container container-white-alpha mt-5">
     <div class="row">
         <!-- YouTube Video -->
         <div class="col-12 col-md-4 mb-4">
@@ -1420,7 +500,7 @@
 </div>
 
     <div id="latest-news" class="container container-white-alpha">
-        <h1>Latest News from Instagram</h1>
+        <h2>Latest News from Instagram</h2>
         <!-- Placeholder for Instagram Feed -->
         <div id="instagram-feed">
             <p>Loading Instagram feed...</p>
@@ -1904,7 +984,7 @@
                                 target="_blank" rel="noopener noreferrer">Association of Dunkirk Little Ships</a> or <a
                                 href="https://www.nationalhistoricships.org.uk/register/2233/gerfalcon" target="_blank"
                                 rel="noopener noreferrer">National Historic Ships</a>.</p>
-                                <p><a href="https://wa.me/447946325160" target="_blank"><img src="images/_optimized/display/wa.png.webp" width="250px"></a></p>
+                                <p><a class="whatsapp" href="https://wa.me/447946325160"><i class="bi bi-whatsapp"></i> WhatsApp</a></p>
                     </div>
                 </div>
             </div>
