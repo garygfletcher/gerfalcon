@@ -2,25 +2,24 @@
   <title>Association of Dunkirk Little Ships house flag</title>
   <defs>
     <path id="cloth" d="M25 28C202 87 194 -21 386 29Q441 43 491 29
-      C436 153 515 192 489 327C294 266 217 375 72 319Q79 109 25 28Z"/>
+      C436 153 515 192 489 327C294 266 200 379 25 317Z"/>
     <clipPath id="field"><use href="#cloth"/></clipPath>
   </defs>
 
-  <!-- Staff, turned-back hoist and St George's cross -->
+  <!-- Staff and St George's cross -->
   <g stroke="#0b1621" stroke-linejoin="round" stroke-width="5">
-    <path fill="#afbdc7" d="M10 17H25V396H10Z"/>
-    <path fill="#e0e6e7" d="M3 19C3 1 32 1 32 19Q32 23 27 23H8Q3 23 3 19Z"/>
-    <path fill="#e6edf2" d="M25 28Q42 127 54 395Q70 348 72 319Q79 109 25 28Z"/>
+    <path fill="#657986" d="M10 17H25V396H10Z"/>
+    <path fill="#8598a4" d="M3 19C3 1 32 1 32 19Q32 23 27 23H8Q3 23 3 19Z"/>
   </g>
   <use href="#cloth" fill="#fff"/>
   <g clip-path="url(#field)" fill="#d71528">
-    <path d="M248 0H302L321 350H267Z"/>
-    <path d="M38 135C214 165 333 107 491 142V198C324 161 213 220 38 191Z"/>
+    <path d="M219 0H273L292 350H238Z"/>
+    <path d="M20 135C214 165 333 107 491 142V198C324 161 213 220 20 191Z"/>
   </g>
   <use href="#cloth" fill="none" stroke="#0b1621" stroke-width="5" stroke-linejoin="round"/>
 
   <!-- Arms of Dunkirk -->
-  <g transform="translate(284 169) rotate(-4.5) scale(.42) translate(-200 -267)" fill="#11151a">
+  <g transform="translate(255 169) rotate(-4.5) scale(.42) translate(-200 -267)" fill="#11151a">
     <path d="M0 67Q200 -60 400 67V260C400 391 327 489 200 550C73 489 0 391 0 260Z"/>
     <path fill="#f3c456" d="M15 98Q200 -9 385 98V252H15Z"/>
     <path fill="#fff" d="M15 270H385C382 391 309 476 200 530C91 476 18 391 15 270Z"/>
