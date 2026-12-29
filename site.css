@@ -51,9 +51,17 @@ li + li { margin-top: .45em; }
 }
 .navbar a, .action, .btn, .button, .whatsapp, .gallery-card { text-decoration: none; }
 .navbar-brand {
-    font: 1.16rem Georgia, serif;
+    padding-block: 0;
+    font: 1.16rem/1.05 Georgia, serif;
     letter-spacing: .17em;
     text-transform: uppercase;
+}
+.navbar-brand::before {
+    content: "";
+    display: block;
+    margin: 0 .17em .3em 0;
+    aspect-ratio: 1124 / 100;
+    background: url("images/gerfalcon-flags.svg") center / contain no-repeat;
 }
 .navbar li { margin: 0; }
 .navbar-dark .navbar-nav .nav-link { color: var(--paper); padding: 10px 14px; }

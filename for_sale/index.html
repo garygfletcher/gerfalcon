@@ -29,7 +29,8 @@
     header .wrap,.intro,.docs,footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1rem}
     header .wrap{padding:16px 0}
     header a{text-decoration:none}
-    .brand{letter-spacing:.17em;font-size:1.16rem}
+    .brand{letter-spacing:.17em;font-size:clamp(.92rem,4.8vw,1.16rem);line-height:1.05}
+    .brand::before{content:"";display:block;margin:0 .17em .3em 0;aspect-ratio:1124/100;background:url("../images/gerfalcon-flags.svg") center/contain no-repeat}
     .label,small,.button,summary,header a:last-child,dt,figcaption{font:600 .76rem/1.5 Arial,sans-serif}
     .label,small{text-transform:uppercase;letter-spacing:.17em;color:var(--rust)}
     .dark a:hover,header a:hover,footer a:hover,.dark .label,.intro .label,footer .label{color:var(--gold)}
@@ -97,7 +98,6 @@
       .photos{grid-template-columns:1fr 1fr;gap:8px}
       .photos figure:first-child{grid-column:span 2}
       .photos figure:first-child img{aspect-ratio:1;object-position:center 60%}
-      .brand{font-size:.92rem}
       h1{font-size:16vw}
     }
   </style>

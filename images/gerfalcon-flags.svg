@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1124 100">
+  <title>Gerfalcon in maritime signal flags</title>
+  <g id="G">
+    <rect width="100" height="100" fill="#205294"/>
+    <path fill="#f6c454" d="M0 0h16.667v100H0z M33.333 0H50v100H33.333z M66.667 0h16.666v100H66.667z"/>
+  </g>
+  <g id="E" transform="translate(128)">
+    <rect width="100" height="100" fill="#cb3934"/>
+    <rect width="100" height="50" fill="#205294"/>
+  </g>
+  <g id="R" transform="translate(256)">
+    <rect width="100" height="100" fill="#cb3934"/>
+    <path fill="#f6c454" d="M40 0h20v100H40z M0 40h100v20H0z"/>
+  </g>
+  <g id="F" transform="translate(384)">
+    <rect width="100" height="100" fill="#fffaea"/>
+    <path fill="#cb3934" d="M50 0l50 50-50 50L0 50z"/>
+  </g>
+  <g id="A" transform="translate(512)">
+    <rect width="50" height="100" fill="#fffaea"/>
+    <path fill="#205294" d="M50 0h50L74 50l26 50H50z"/>
+  </g>
+  <g id="L" transform="translate(640)">
+    <rect width="100" height="100" fill="#141b21"/>
+    <path fill="#f6c454" d="M0 0h50v50H0z M50 50h50v50H50z"/>
+  </g>
+  <g id="C" transform="translate(768)">
+    <rect width="100" height="100" fill="#205294"/>
+    <rect y="20" width="100" height="60" fill="#fffaea"/>
+    <rect y="40" width="100" height="20" fill="#cb3934"/>
+  </g>
+  <g id="O" transform="translate(896)">
+    <rect width="100" height="100" fill="#f6c454"/>
+    <path fill="#cb3934" d="M0 0h100v100z"/>
+  </g>
+  <g id="N" transform="translate(1024)">
+    <rect width="100" height="100" fill="#fffaea"/>
+    <path fill="#205294" d="M0 0h25v25H0z M50 0h25v25H50z M25 25h25v25H25z M75 25h25v25H75z
+                           M0 50h25v25H0z M50 50h25v25H50z M25 75h25v25H25z M75 75h25v25H75z"/>
+  </g>
+</svg>
