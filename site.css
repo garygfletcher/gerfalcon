@@ -51,8 +51,8 @@ li + li { margin-top: .45em; }
 }
 .navbar a, .action, .btn, .button, .whatsapp, .gallery-card { text-decoration: none; }
 .navbar-brand {
-    padding: 0 0 0 3em;
-    background: url("images/ADLS_Letterhead Flag Logo 2_edited.png.webp") left center / auto 100% no-repeat;
+    padding: 0 0 0 3.4em;
+    background: url("images/adls-house-flag.svg") left center / auto 100% no-repeat;
     font: 1.16rem/1.05 Georgia, serif;
     letter-spacing: .17em;
     text-transform: uppercase;
