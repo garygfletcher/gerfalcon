@@ -18,13 +18,9 @@
   </g>
   <use href="#cloth" fill="none" stroke="#0b1621" stroke-width="5" stroke-linejoin="round"/>
 
-  <!-- The two ties span the clear gap between mast and hoist. -->
-  <g fill="#0b1621">
-    <circle cx="78" cy="49" r="6"/>
-    <circle cx="78" cy="307" r="6"/>
-  </g>
-  <path d="M9 33Q40 34 78 49M9 327Q44 325 78 307" fill="none"
-        stroke="#e3d5b3" stroke-width="7" stroke-linecap="round"/>
+  <!-- Plain lines from the mast to the corners of the hoist. -->
+  <path d="M25 26Q47 33 67 34M25 337Q49 330 67 316"
+        fill="none" stroke="#c7ced0" stroke-width="5"/>
 
   <!-- Arms of Dunkirk -->
   <g transform="translate(276 169) rotate(-4.5) scale(.42) translate(-200 -267)" fill="#11151a">
