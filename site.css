@@ -52,7 +52,7 @@ li + li { margin-top: .45em; }
 .navbar a, .action, .btn, .button, .whatsapp, .gallery-card { text-decoration: none; }
 .navbar-brand {
     padding: 0 0 0 3.4em;
-    background: url("images/adls-house-flag.svg?v=2") left center / auto 100% no-repeat;
+    background: url("images/adls-house-flag.svg?v=3") left center / auto 100% no-repeat;
     font: 1.16rem/1.05 Georgia, serif;
     letter-spacing: .17em;
     text-transform: uppercase;
