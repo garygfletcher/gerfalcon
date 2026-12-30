@@ -11,16 +11,14 @@
     <path fill="#8598a4" d="M9 17H26V396H9Z"/>
     <path fill="#8598a4" d="M3 19C3 1 32 1 32 19Q32 23 27 23H8Q3 23 3 19Z"/>
   </g>
+  <path d="M67 33Q47 32 27 25Q36 194 27 355Q49 340 67 317"
+        fill="none" stroke="#dac49a" stroke-width="2.8" stroke-linejoin="round"/>
   <use href="#cloth" fill="#fff"/>
   <g clip-path="url(#field)" fill="#d71528">
     <path d="M240 0H294L313 350H259Z"/>
     <path d="M20 135C214 165 333 107 491 142V198C324 161 213 220 20 191Z"/>
   </g>
   <use href="#cloth" fill="none" stroke="#0b1621" stroke-width="5" stroke-linejoin="round"/>
-
-  <!-- Plain lines from the mast to the corners of the hoist. -->
-  <path d="M25 26Q47 33 67 34M25 337Q49 330 67 316"
-        fill="none" stroke="#c7ced0" stroke-width="5"/>
 
   <!-- Arms of Dunkirk -->
   <g transform="translate(276 169) rotate(-4.5) scale(.42) translate(-200 -267)" fill="#11151a">
